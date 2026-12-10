@@ -1,6 +1,6 @@
 /* Shared script for every page.
-   1. Mobile navigation menu
-   2. Milestone cards on the About page
+1. Mobile navigation menu
+2. Milestone cards on the About page
 */
 
 /* ---------- Mobile navigation ---------- */
@@ -39,19 +39,18 @@ if (menuButton && siteNav) {
 
 /* ---------- Milestone cards (About page only) ---------- */
 
-/* Edit these three placeholders with your own milestone text. */
 const milestones = [
   {
-    title: "[Milestone 1 Title]",
-    details: "[Add your details here]"
+    title: "Highest State Exam Score in My School",
+    details: "Based on the state exam results, I achieved 657 points, which was the highest score in my school for my graduation year."
   },
   {
-    title: "[Milestone 2 Title]",
-    details: "[Add your details here]"
+    title: "State-Funded Admission to ADA University",
+    details: "I was admitted to ADA University on a state-funded basis."
   },
   {
-    title: "[Milestone 3 Title]",
-    details: "[Add your details here]"
+    title: "4.0 GPA & Lotfi Zadeh List of Honor",
+    details: "I earned a 4.0 GPA in the Spring 2026 semester and received the Lotfi Zadeh List of Honor certificate."
   }
 ];
 

@@ -290,7 +290,7 @@ a {
 }
 
 .placeholder,
-.content-section > p {
+.content-section>p {
   color: var(--muted);
 }
 
@@ -477,4 +477,28 @@ a {
   .menu-icon span {
     transition: none;
   }
+}
+
+
+/* Skills pill badges */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  background-color: var(--surface-alt, #f3f4f6);
+  color: var(--text-color, #1f2937);
+  border: 1px solid var(--border-color, #d1d5db);
 }
