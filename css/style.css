@@ -629,16 +629,55 @@ html.has-reveal .reveal-item.is-visible {
 }
 
 .milestone-details {
-  padding: 0 1rem 1rem;
+  overflow: hidden;
   color: var(--muted);
+  transition: max-height 0.42s var(--ease-out);
 }
 
-.milestone-card.is-open .milestone-details p {
+.milestone-details-inner {
+  padding: 0 1rem 1rem;
+}
+
+.milestone-card.is-open .milestone-details-inner>p,
+.milestone-card.is-open .milestone-image {
   animation: milestoneReveal 0.4s var(--ease-out) both;
 }
 
 .milestone-details p {
   margin: 0;
+}
+
+.milestone-image {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-top: 0.85rem;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .milestone-image:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-hover);
+    box-shadow: 0 10px 24px rgba(44, 38, 27, 0.1);
+  }
+}
+
+.milestone-image:focus-visible {
+  border-color: var(--line-hover);
+  box-shadow: 0 10px 24px rgba(44, 38, 27, 0.1);
+}
+
+.milestone-image:active {
+  transform: scale(0.99);
 }
 
 /* =========================================
@@ -1006,7 +1045,8 @@ html.has-reveal .reveal-item.is-visible {
   .hero-copy p:nth-of-type(3),
   .hero-copy p:nth-of-type(4),
   .button-row,
-  .milestone-card.is-open .milestone-details p {
+  .milestone-card.is-open .milestone-details-inner>p,
+  .milestone-card.is-open .milestone-image {
     animation: none !important;
   }
 
@@ -1031,6 +1071,8 @@ html.has-reveal .reveal-item.is-visible {
   .milestone-card,
   .milestone-toggle,
   .milestone-icon,
+  .milestone-details,
+  .milestone-image,
   .project-card,
   .project-card img,
   .project-card-body h2,

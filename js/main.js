@@ -2,7 +2,7 @@
 1. Mobile navigation menu
 2. Milestone cards on the About page
 3. Once-only scroll reveal animations (IntersectionObserver)
-4. Project image lightbox modal
+4. Lightbox modal for project and milestone images
 5. Smooth anchor scrolling
 */
 
@@ -49,11 +49,15 @@ const milestones = [
   },
   {
     title: "State-Funded Admission to ADA University",
-    details: "I was admitted to ADA University on a state-funded basis."
+    details: "I was admitted to ADA University on a state-funded basis.",
+    image: "images/milestone-2.PNG",
+    imageAlt: "State-funded admission confirmation for ADA University"
   },
   {
     title: "4.0 GPA & Lotfi Zadeh List of Honor",
-    details: "I earned a 4.0 GPA in the Spring 2026 semester and received the Lotfi Zadeh List of Honor certificate."
+    details: "I earned a 4.0 GPA in the Spring 2026 semester and received the Lotfi Zadeh List of Honor certificate.",
+    image: "images/milestone-3.jpeg",
+    imageAlt: "Lotfi Zadeh List of Honor certificate for Spring 2026 4.0 GPA"
   }
 ];
 
@@ -70,6 +74,7 @@ function createMilestoneCard(milestone, index) {
   const title = document.createElement("span");
   const icon = document.createElement("span");
   const panel = document.createElement("div");
+  const panelInner = document.createElement("div");
   const details = document.createElement("p");
 
   const buttonId = "milestone-button-" + number;
@@ -90,18 +95,91 @@ function createMilestoneCard(milestone, index) {
   panel.setAttribute("role", "region");
   panel.setAttribute("aria-labelledby", buttonId);
   panel.hidden = true;
+  panel.style.maxHeight = "0px";
+
+  panelInner.className = "milestone-details-inner";
   details.textContent = milestone.details;
+  panelInner.appendChild(details);
+
+  let photo = null;
+  if (milestone.image) {
+    photo = document.createElement("img");
+    photo.className = "milestone-image";
+    photo.src = milestone.image;
+    photo.alt = milestone.imageAlt || milestone.title;
+    photo.loading = "lazy";
+    panelInner.appendChild(photo);
+  }
 
   button.append(title, icon);
   heading.appendChild(button);
-  panel.appendChild(details);
+  panel.appendChild(panelInner);
   card.append(heading, panel);
+
+  let transitionTimer = null;
 
   button.addEventListener("click", function () {
     const isOpen = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!isOpen));
-    panel.hidden = isOpen;
-    card.classList.toggle("is-open", !isOpen);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (transitionTimer) {
+      window.clearTimeout(transitionTimer);
+      transitionTimer = null;
+    }
+
+    if (!isOpen) {
+      button.setAttribute("aria-expanded", "true");
+      panel.hidden = false;
+      card.classList.add("is-open");
+
+      if (prefersReducedMotion) {
+        panel.style.maxHeight = "none";
+        return;
+      }
+
+      panel.style.maxHeight = "0px";
+      /* Force reflow so the height transition begins cleanly from 0px */
+      void panel.offsetHeight;
+      panel.style.maxHeight = panel.scrollHeight + "px";
+
+      if (photo && !photo.complete) {
+        photo.addEventListener(
+          "load",
+          function () {
+            if (card.classList.contains("is-open") && panel.style.maxHeight !== "none") {
+              panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+          },
+          { once: true }
+        );
+      }
+
+      transitionTimer = window.setTimeout(function () {
+        if (card.classList.contains("is-open")) {
+          panel.style.maxHeight = "none";
+        }
+      }, 450);
+    } else {
+      button.setAttribute("aria-expanded", "false");
+      card.classList.remove("is-open");
+
+      if (prefersReducedMotion) {
+        panel.style.maxHeight = "0px";
+        panel.hidden = true;
+        return;
+      }
+
+      panel.style.maxHeight = panel.scrollHeight + "px";
+      /* Force reflow so closing transitions smoothly from current rendered height */
+      void panel.offsetHeight;
+      panel.style.maxHeight = "0px";
+
+      transitionTimer = window.setTimeout(function () {
+        if (!card.classList.contains("is-open")) {
+          panel.hidden = true;
+        }
+      }, 450);
+    }
   });
 
   return card;
@@ -219,11 +297,11 @@ function initScrollReveal() {
 
 initScrollReveal();
 
-/* ---------- 4. Project image lightbox modal ---------- */
+/* ---------- 4. Image lightbox modal (Projects & Milestones) ---------- */
 
-function initProjectLightbox() {
-  const projectMediaContainers = document.querySelectorAll(".project-card-media");
-  if (!projectMediaContainers.length) {
+function initImageLightbox() {
+  const lightboxTriggers = document.querySelectorAll(".project-card-media, .milestone-image");
+  if (!lightboxTriggers.length) {
     return;
   }
 
@@ -231,7 +309,7 @@ function initProjectLightbox() {
   backdrop.className = "lightbox-backdrop";
   backdrop.setAttribute("role", "dialog");
   backdrop.setAttribute("aria-modal", "true");
-  backdrop.setAttribute("aria-label", "Project image preview");
+  backdrop.setAttribute("aria-label", "Image preview");
   backdrop.hidden = true;
 
   const closeButton = document.createElement("button");
@@ -265,7 +343,7 @@ function initProjectLightbox() {
 
     lastTrigger = triggerEl;
     lightboxImage.src = img.currentSrc || img.src;
-    lightboxImage.alt = img.alt || "Project preview";
+    lightboxImage.alt = img.alt || "Enlarged preview";
     lightboxCaption.textContent = img.alt || "";
     lightboxCaption.hidden = !img.alt;
 
@@ -301,27 +379,27 @@ function initProjectLightbox() {
     }, hideDelay);
   }
 
-  projectMediaContainers.forEach(function (container) {
-    const img = container.querySelector("img");
+  lightboxTriggers.forEach(function (trigger) {
+    const img = trigger.tagName === "IMG" ? trigger : trigger.querySelector("img");
     if (!img) {
       return;
     }
 
-    container.setAttribute("tabindex", "0");
-    container.setAttribute("role", "button");
-    container.setAttribute(
+    trigger.setAttribute("tabindex", "0");
+    trigger.setAttribute("role", "button");
+    trigger.setAttribute(
       "aria-label",
-      img.alt ? "Enlarge image: " + img.alt : "Enlarge project image"
+      img.alt ? "Enlarge image: " + img.alt : "Enlarge image"
     );
 
-    container.addEventListener("click", function () {
-      openLightbox(img, container);
+    trigger.addEventListener("click", function () {
+      openLightbox(img, trigger);
     });
 
-    container.addEventListener("keydown", function (event) {
+    trigger.addEventListener("keydown", function (event) {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openLightbox(img, container);
+        openLightbox(img, trigger);
       }
     });
   });
@@ -341,7 +419,7 @@ function initProjectLightbox() {
   });
 }
 
-initProjectLightbox();
+initImageLightbox();
 
 /* ---------- 5. Smooth scrolling for anchor links ---------- */
 
