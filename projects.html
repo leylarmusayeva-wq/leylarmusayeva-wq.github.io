@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects · Leyla Musayeva</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <!-- Skip link lets keyboard users jump past the navigation -->
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -16,13 +18,7 @@
       <a class="brand" href="index.html">Leyla Musayeva</a>
 
       <!-- Mobile-only button. main.js opens and closes the menu. -->
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-nav"
-        aria-label="Open menu"
-      >
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span class="menu-icon" aria-hidden="true">
           <span></span>
           <span></span>
@@ -41,29 +37,67 @@
   <main id="main-content" class="page">
     <h1>Projects</h1>
 
-    <!-- Each card is a slot for your own title image and description. -->
+    <section class="content-section projects-intro" aria-label="Projects overview">
+      <p>Throughout the Fall 2026 semester, we completed three team projects as part of the Site 1101: Principles of
+        Information Systems course. Each project taught us the importance of teamwork, persistence, and learning from
+        our mistakes rather than giving up when things did not go as planned. We also learned to appreciate the process
+        itself and the time spent working together. Although these projects required considerable concentration, effort,
+        and dedication, I can confidently say that Team 10 genuinely enjoyed completing them together. Overall, these
+        experiences helped us grow as a team and made the semester particularly memorable.</p>
+    </section>
+
     <div class="project-grid">
       <article class="project-card">
-        <img src="images/project1.svg" alt="Project 1 placeholder image" width="640" height="400">
+        <div class="project-card-media">
+          <img src="images/project-gates.PNG"
+            alt="Project 1 logic gates video preview showing AND, OR, and NOT gate circuits">
+        </div>
         <div class="project-card-body">
-          <h2>Project 1</h2>
-          <p>[Add your Project 1 description here]</p>
+          <h2>Project 1: How does hardware work?</h2>
+          <p>The first project in the Site 1101: Principles of Information Systems course focused on constructing three
+            basic logic gates - AND, OR, and NOT - using transistors and other electronic components. My contribution to
+            this project was building the AND gate, which was designed so that the LED would light up only when both
+            pushbuttons were pressed. In addition, I developed the script for the introductory part of our project video
+            and filmed all the footage. Overall, it was a great opportunity to gain hands-on experience with electronics
+            and better understand how basic logic gates work.</p>
         </div>
       </article>
 
       <article class="project-card">
-        <img src="images/project2.svg" alt="Project 2 placeholder image" width="640" height="400">
+        <div class="project-card-media">
+          <img src="images/project-hourofai.PNG"
+            alt="Project 2 Hour of Code session teaching fifth-grade students with Microsoft MakeCode">
+        </div>
         <div class="project-card-body">
           <h2>Project 2: Hour of Code</h2>
-          <p>[Add your Hour of Code description here]</p>
+          <p>Another project, Project 2: Hour of AI, was my favorite among all the projects we completed during the
+            course. Hour of AI is an annual campaign held in December during Computer Science Education Week. As part of
+            this project, our group visited Public School No. 21 in Sumqayit, Azerbaijan, to share our knowledge with
+            fifth-grade students. Using Microsoft MakeCode, we introduced them to the Bug Arena game and explained how
+            it works. This was a particularly enjoyable and meaningful experience because I had the opportunity to see
+            how sharing knowledge can benefit and motivate children to explore new things and learn more about
+            technology.</p>
+          <p>My contribution included translating some of the technical terms into Azerbaijani to make the game and its
+            instructions easier for the students to understand. While my teammates were preparing the classroom for the
+            lesson, I also interacted with the children, asked them questions, and encouraged everyone to participate.
+            Later, I explained the Squares Algorithm as part of our lesson.</p>
         </div>
       </article>
 
       <article class="project-card">
-        <img src="images/project3.svg" alt="Project 3 placeholder image" width="640" height="400">
+        <div class="project-card-media">
+          <img src="images/robotics.jpeg"
+            alt="Project 3 LEGO Mindstorms EV3 line-following robot and team testing collage">
+        </div>
         <div class="project-card-body">
           <h2>Project 3: Robotics</h2>
-          <p>[Add your Robotics project description here]</p>
+          <p>Project 3 in our course focused on robotics. We programmed a LEGO® Mindstorms® EV3 robot to follow lines
+            along a path using its sensors. By developing code in Microsoft MakeCode for Mindstorms EV3, we enabled the
+            robot to navigate both simple rectangular paths and more complex routes. I worked together with another team
+            member to develop the code required for the robot's movement. I also explained the project development
+            process and filmed several parts of our project video. This project was particularly exciting because of the
+            anticipation involved in testing the robot: watching it follow the path and waiting to see whether
+            everything would work as expected.</p>
         </div>
       </article>
     </div>
@@ -74,14 +108,12 @@
     <div class="footer-inner">
       <p>Leyla Musayeva</p>
       <!-- Opens the GitHub repository in a new tab. rel keeps the new tab from controlling this page. -->
-      <a
-        class="github-link"
-        href="https://github.com/leylarmusayeva-wq/leylarmusayeva-wq.github.io"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.32.1-2.75 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.7.11 2.5.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.43.2 2.49.1 2.75.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+      <a class="github-link" href="https://github.com/leylarmusayeva-wq/leylarmusayeva-wq.github.io" target="_blank"
+        rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"
+          focusable="false">
+          <path fill="currentColor"
+            d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.32.1-2.75 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.7.11 2.5.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.43.2 2.49.1 2.75.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2z" />
         </svg>
         <span class="visually-hidden">GitHub repository (opens in a new tab)</span>
       </a>
@@ -90,4 +122,5 @@
 
   <script src="js/main.js"></script>
 </body>
+
 </html>
