@@ -37,50 +37,89 @@
   <main id="main-content" class="page">
     <h1>About</h1>
 
-    <section class="content-section">
-      <h2>About Me</h2>
-      <p>My name is Leyla Musayeva, and I was born on March 9, 2008, in Baku. I studied at "Ankara Məktəbi"
-        School-Lyceum in the first grade, then at Public School No. 89 in the second grade, and finally, from the third
-        to the eleventh grade, I studied at School No. 87. I have always liked the process of studying, and it helped me
-        get high grades throughout my school years. In the end, I finished both the 9th and 11th grades with honors.
-        Then, by scoring 657 points out of 700 on the state exams, I got accepted to the university of my dreams — ADA
-        University, where I am currently getting a Bachelor of Science degree in Mathematics. Out of all school
-        subjects, I have always preferred mathematics, physics, and chemistry, so my choice of major was very obvious.
-      </p>
-      <p>Besides my academic life, I enjoy exploring new hobbies in my free time, but out of all of them, the ones I
-        constantly return to are books and crocheting.</p>
-    </section>
+    <!-- Section 1: About Me & Academic Background -->
+    <div class="about-group" role="region" aria-labelledby="academic-heading">
+      <section class="content-section">
+        <h2 id="academic-heading">About Me &amp; Academic Background</h2>
+        <p>My name is Leyla Musayeva, and I was born on March 9, 2008, in Baku. I studied at "Ankara Məktəbi"
+          School-Lyceum in the first grade, then at Public School No. 89 in the second grade, and finally, from the
+          third
+          to the eleventh grade, I studied at School No. 87. I have always liked the process of studying, and it helped
+          me
+          get high grades throughout my school years. In the end, I finished both the 9th and 11th grades with honors.
+          Then, by scoring 657 points out of 700 on the state exams, I got accepted to the university of my dreams — ADA
+          University, where I am currently getting a Bachelor of Science degree in Mathematics. Out of all school
+          subjects, I have always preferred mathematics, physics, and chemistry, so my choice of major was very obvious.
+        </p>
+      </section>
 
-    <section class="content-section">
-      <h2>Skills</h2>
-      <ul class="skills-list" aria-label="Skills">
-        <li class="skill-badge">Python</li>
-        <li class="skill-badge">SQL</li>
-        <li class="skill-badge">Teamwork</li>
-        <li class="skill-badge">Responsibility</li>
-        <li class="skill-badge">Adaptability</li>
-      </ul>
-      <p>Alongside my university studies, I enjoy learning practical tools on my own. I have completed self-paced
-        courses in Python and SQL, which helped me understand how to write structured code and work with data. Beyond
-        technical skills, I am a responsible person who takes tasks and commitments seriously. I enjoy working in a
-        team, listening to different ideas, and contributing to a shared goal, and I can easily adapt to different
-        situations.</p>
-    </section>
-
-    <!-- Milestone cards are built by js/main.js so they can open and close. -->
-    <section class="content-section" aria-labelledby="milestones-heading">
-      <h2 id="milestones-heading">Milestones</h2>
-      <div id="milestone-list"></div>
-      <noscript>
-        <ul>
-          <li><strong>Highest State Exam Score in My School:</strong> Based on the state exam results, I achieved 657
-            points, which was the highest score in my school for my graduation year.</li>
-          <li><strong>State-Funded Admission to ADA University:</strong> I was admitted to ADA University on a
-            state-funded basis.</li>
-          <li><strong>4.0 GPA &amp; Lotfi Zadeh List of Honor:</strong> I earned a 4.0 GPA in the Spring 2026 semester
-            and received the Lotfi Zadeh List of Honor certificate.</li>
+      <section class="content-section">
+        <h2>Skills</h2>
+        <ul class="skills-list" aria-label="Skills">
+          <li class="skill-badge">Python</li>
+          <li class="skill-badge">SQL</li>
+          <li class="skill-badge">Teamwork</li>
+          <li class="skill-badge">Responsibility</li>
+          <li class="skill-badge">Adaptability</li>
         </ul>
-      </noscript>
+        <p>Alongside my university studies, I enjoy learning practical tools on my own. I have completed self-paced
+          courses in Python and SQL, which helped me understand how to write structured code and work with data. Beyond
+          technical skills, I am a responsible person who takes tasks and commitments seriously. I enjoy working in a
+          team, listening to different ideas, and contributing to a shared goal, and I can easily adapt to different
+          situations.</p>
+      </section>
+
+      <!-- Milestone cards are built by js/main.js so they can open and close. -->
+      <section class="content-section" aria-labelledby="milestones-heading">
+        <h2 id="milestones-heading">Milestones</h2>
+        <div id="milestone-list"></div>
+        <noscript>
+          <ul>
+            <li><strong>Highest State Exam Score in My School:</strong> Based on the state exam results, I achieved 657
+              points, which was the highest score in my school for my graduation year.</li>
+            <li><strong>State-Funded Admission to ADA University:</strong> I was admitted to ADA University on a
+              state-funded basis.</li>
+            <li><strong>4.0 GPA &amp; Lotfi Zadeh List of Honor:</strong> I earned a 4.0 GPA in the Spring 2026 semester
+              and received the Lotfi Zadeh List of Honor certificate.</li>
+          </ul>
+        </noscript>
+      </section>
+    </div>
+
+    <hr class="section-divider" aria-hidden="true">
+
+    <!-- Section 2: Beyond Academics / Personal Side -->
+    <section class="content-section beyond-academics-section" aria-labelledby="beyond-academics-heading">
+      <h2 id="beyond-academics-heading">Beyond Academics</h2>
+      <p>Outside of my academic life, I enjoy all kinds of art and creative activities. I taught myself how to crochet,
+        knit, and make macramé friendship bracelets. (And no, they are not just "granny hobbies," as some people might
+        think — I promise they are actually really fun!) I have also explored other creative activities, including
+        painting, diamond painting, making beaded jewelry, and creating loom band accessories.</p>
+      <p>Besides arts and crafts, I am a big fan of Sudoku and puzzles, although it took me two or three years to
+        develop
+        my skills and become more confident in solving them. In the future, I hope to learn how to play chess as well.
+      </p>
+      <p>Another thing I enjoy is learning new languages. I currently speak four languages — Azerbaijani, Russian,
+        English, and Turkish — and hope to expand that number to seven by learning French, German, and Spanish.</p>
+
+      <!-- Interactive 5-photo overlapping instant-print stack -->
+      <div class="polaroid-stack" role="group" aria-label="Creative projects photo stack">
+        <button type="button" class="polaroid-card" data-slot="0">
+          <img class="polaroid-photo" src="images/scarf.PNG" alt="Handmade crocheted scarf">
+        </button>
+        <button type="button" class="polaroid-card" data-slot="1">
+          <img class="polaroid-photo" src="images/napkin.png" alt="Handmade crocheted doily napkin">
+        </button>
+        <button type="button" class="polaroid-card is-active" data-slot="2">
+          <img class="polaroid-photo" src="images/bookmark.png" alt="Handmade crocheted bookmark">
+        </button>
+        <button type="button" class="polaroid-card" data-slot="3">
+          <img class="polaroid-photo" src="images/black-grey.jpeg" alt="Black and grey woven macramé bracelet">
+        </button>
+        <button type="button" class="polaroid-card" data-slot="4">
+          <img class="polaroid-photo" src="images/wave.PNG" alt="Wave-pattern woven macramé bracelet">
+        </button>
+      </div>
     </section>
   </main>
 

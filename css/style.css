@@ -483,6 +483,18 @@ html.has-reveal .reveal-item.is-visible {
    About & shared content sections
    ========================================= */
 
+.about-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-divider {
+  border: 0;
+  height: 1px;
+  background: var(--line);
+  margin: 0.85rem 0 2rem;
+}
+
 .content-section {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -678,6 +690,110 @@ html.has-reveal .reveal-item.is-visible {
 
 .milestone-image:active {
   transform: scale(0.99);
+}
+
+/* =========================================
+   Beyond Academics: 5-photo overlapping instant-print stack
+   ========================================= */
+
+.beyond-academics-section {
+  padding-bottom: 2rem;
+}
+
+.polaroid-stack {
+  position: relative;
+  width: 100%;
+  min-height: 350px;
+  margin: 1.75rem auto 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid-card {
+  appearance: none;
+  position: absolute;
+  width: 224px;
+  background: #FFFDF4;
+  padding: 10px 10px 26px;
+  border: 1px solid rgba(44, 38, 27, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(44, 38, 27, 0.12);
+  cursor: pointer;
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg));
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.polaroid-card[data-slot="0"] {
+  --tx: -144px;
+  --ty: 14px;
+  --rot: -10deg;
+  z-index: 1;
+}
+
+.polaroid-card[data-slot="1"] {
+  --tx: -72px;
+  --ty: 5px;
+  --rot: -5deg;
+  z-index: 2;
+}
+
+.polaroid-card[data-slot="2"] {
+  --tx: 0px;
+  --ty: 2px;
+  --rot: 0deg;
+  z-index: 3;
+}
+
+.polaroid-card[data-slot="3"] {
+  --tx: 72px;
+  --ty: 5px;
+  --rot: 5deg;
+  z-index: 4;
+}
+
+.polaroid-card[data-slot="4"] {
+  --tx: 144px;
+  --ty: 14px;
+  --rot: 10deg;
+  z-index: 5;
+}
+
+.polaroid-card.is-active {
+  z-index: 10;
+  transform: translate(0px, -4px) rotate(0deg) scale(1.04);
+  box-shadow: 0 16px 34px rgba(44, 38, 27, 0.18);
+  cursor: zoom-in;
+}
+
+@media (hover: hover) {
+  .polaroid-card:not(.is-active):hover {
+    transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 10px)) rotate(var(--rot, 0deg));
+    box-shadow: 0 16px 30px rgba(44, 38, 27, 0.17);
+  }
+
+  .polaroid-card.is-active:hover {
+    transform: translate(0px, -7px) rotate(0deg) scale(1.05);
+    box-shadow: 0 20px 38px rgba(44, 38, 27, 0.21);
+  }
+}
+
+.polaroid-card:focus-visible {
+  z-index: 11;
+}
+
+.polaroid-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #F4EBC4;
+  pointer-events: none;
 }
 
 /* =========================================
@@ -936,7 +1052,6 @@ html.has-reveal .reveal-item.is-visible {
 
 /* =========================================
    Small screens
-   The navigation links move into a dropdown.
    ========================================= */
 
 @media (max-width: 720px) {
@@ -1028,6 +1143,95 @@ html.has-reveal .reveal-item.is-visible {
   }
 }
 
+@media (max-width: 640px) {
+  .beyond-academics-section {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .polaroid-stack {
+    min-height: 255px;
+    margin-top: 1.35rem;
+  }
+
+  .polaroid-card {
+    width: 146px;
+    padding: 7px 7px 20px;
+    border-radius: 8px;
+  }
+
+  .polaroid-card[data-slot="0"] {
+    --tx: -62px;
+    --ty: 10px;
+    --rot: -10deg;
+  }
+
+  .polaroid-card[data-slot="1"] {
+    --tx: -31px;
+    --ty: 4px;
+    --rot: -5deg;
+  }
+
+  .polaroid-card[data-slot="2"] {
+    --tx: 0px;
+    --ty: 1px;
+    --rot: 0deg;
+  }
+
+  .polaroid-card[data-slot="3"] {
+    --tx: 31px;
+    --ty: 4px;
+    --rot: 5deg;
+  }
+
+  .polaroid-card[data-slot="4"] {
+    --tx: 62px;
+    --ty: 10px;
+    --rot: 10deg;
+  }
+}
+
+@media (max-width: 400px) {
+  .polaroid-stack {
+    min-height: 230px;
+  }
+
+  .polaroid-card {
+    width: 128px;
+    padding: 6px 6px 18px;
+  }
+
+  .polaroid-card[data-slot="0"] {
+    --tx: -52px;
+    --ty: 9px;
+    --rot: -10deg;
+  }
+
+  .polaroid-card[data-slot="1"] {
+    --tx: -26px;
+    --ty: 4px;
+    --rot: -5deg;
+  }
+
+  .polaroid-card[data-slot="2"] {
+    --tx: 0px;
+    --ty: 1px;
+    --rot: 0deg;
+  }
+
+  .polaroid-card[data-slot="3"] {
+    --tx: 26px;
+    --ty: 4px;
+    --rot: 5deg;
+  }
+
+  .polaroid-card[data-slot="4"] {
+    --tx: 52px;
+    --ty: 9px;
+    --rot: 10deg;
+  }
+}
+
 /* =========================================
    Accessibility: Reduced Motion
    ========================================= */
@@ -1073,6 +1277,7 @@ html.has-reveal .reveal-item.is-visible {
   .milestone-icon,
   .milestone-details,
   .milestone-image,
+  .polaroid-card,
   .project-card,
   .project-card img,
   .project-card-body h2,

@@ -2,8 +2,9 @@
 1. Mobile navigation menu
 2. Milestone cards on the About page
 3. Once-only scroll reveal animations (IntersectionObserver)
-4. Lightbox modal for project and milestone images
-5. Smooth anchor scrolling
+4. Lightbox modal for project, milestone, and personal stack images
+5. Interactive 5-photo overlapping instant-print stack (About page)
+6. Smooth anchor scrolling
 */
 
 /* ---------- 1. Mobile navigation ---------- */
@@ -243,6 +244,12 @@ function initScrollReveal() {
     registerTarget(card, 90 + idx * 95);
   });
 
+  /* Personal photo stack on About page */
+  const polaroidStack = document.querySelector(".polaroid-stack");
+  if (polaroidStack) {
+    registerTarget(polaroidStack, 180);
+  }
+
   /* Staggered project cards and inner elements on Projects page */
   document.querySelectorAll(".project-card").forEach(function (card, idx) {
     registerTarget(card, idx * 100);
@@ -297,11 +304,14 @@ function initScrollReveal() {
 
 initScrollReveal();
 
-/* ---------- 4. Image lightbox modal (Projects & Milestones) ---------- */
+/* ---------- 4. Image lightbox modal (Projects, Milestones & Photo Stack) ---------- */
+
+let openLightboxModal = null;
 
 function initImageLightbox() {
-  const lightboxTriggers = document.querySelectorAll(".project-card-media, .milestone-image");
-  if (!lightboxTriggers.length) {
+  const directTriggers = document.querySelectorAll(".project-card-media, .milestone-image");
+  const polaroidCards = document.querySelectorAll(".polaroid-card");
+  if (!directTriggers.length && !polaroidCards.length) {
     return;
   }
 
@@ -335,7 +345,7 @@ function initImageLightbox() {
   let lastTrigger = null;
   let closeTimer = null;
 
-  function openLightbox(img, triggerEl) {
+  openLightboxModal = function (img, triggerEl) {
     if (closeTimer) {
       window.clearTimeout(closeTimer);
       closeTimer = null;
@@ -357,7 +367,7 @@ function initImageLightbox() {
         closeButton.focus();
       });
     });
-  }
+  };
 
   function closeLightbox() {
     if (!backdrop.classList.contains("is-open")) {
@@ -379,7 +389,7 @@ function initImageLightbox() {
     }, hideDelay);
   }
 
-  lightboxTriggers.forEach(function (trigger) {
+  directTriggers.forEach(function (trigger) {
     const img = trigger.tagName === "IMG" ? trigger : trigger.querySelector("img");
     if (!img) {
       return;
@@ -393,13 +403,13 @@ function initImageLightbox() {
     );
 
     trigger.addEventListener("click", function () {
-      openLightbox(img, trigger);
+      openLightboxModal(img, trigger);
     });
 
     trigger.addEventListener("keydown", function (event) {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openLightbox(img, trigger);
+        openLightboxModal(img, trigger);
       }
     });
   });
@@ -421,7 +431,58 @@ function initImageLightbox() {
 
 initImageLightbox();
 
-/* ---------- 5. Smooth scrolling for anchor links ---------- */
+/* ---------- 5. Interactive 5-photo overlapping instant-print stack ---------- */
+
+function initPolaroidStack() {
+  const stack = document.querySelector(".polaroid-stack");
+  if (!stack) {
+    return;
+  }
+
+  const cards = Array.from(stack.querySelectorAll(".polaroid-card"));
+  if (!cards.length) {
+    return;
+  }
+
+  function updateAriaLabels() {
+    cards.forEach(function (card) {
+      const img = card.querySelector("img");
+      const description = img && img.alt ? img.alt : "Photo";
+      const isFront = card.classList.contains("is-active");
+      card.setAttribute("aria-pressed", String(isFront));
+      card.setAttribute(
+        "aria-label",
+        isFront
+          ? "Enlarge photo: " + description
+          : "Bring photo to front: " + description
+      );
+    });
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      const img = card.querySelector("img");
+      if (card.classList.contains("is-active")) {
+        if (img && typeof openLightboxModal === "function") {
+          openLightboxModal(img, card);
+        }
+        return;
+      }
+
+      cards.forEach(function (item) {
+        item.classList.remove("is-active");
+      });
+      card.classList.add("is-active");
+      updateAriaLabels();
+    });
+  });
+
+  updateAriaLabels();
+}
+
+initPolaroidStack();
+
+/* ---------- 6. Smooth scrolling for anchor links ---------- */
 
 document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
   anchor.addEventListener("click", function (event) {
